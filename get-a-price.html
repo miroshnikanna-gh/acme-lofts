@@ -38,6 +38,41 @@
 </div>
 <section style="padding:0 64px 80px">
 <!-- WIDGET -->
+<!-- BuildPartner cost estimate -->
+<iframe id="bp-ballpark-fb90383798e690f6"
+        src="https://dev.buildpartner.com/#/widget/ballpark?site=fb90383798e690f6"
+        title="Cost estimate"
+        height="620"
+        style="width:100%;border:0;display:block"
+        loading="lazy"></iframe>
+<script>
+  (function () {
+    var origin = "https://dev.buildpartner.com";
+    function ground(el) {
+      for (; el && el.nodeType === 1; el = el.parentElement) {
+        var style = getComputedStyle(el);
+        if (style.backgroundImage !== "none") { return null; }
+        var colour = style.backgroundColor;
+        if (colour && colour !== "transparent" && !/^rgba\((\s*[\d.]+\s*,){3}\s*0\s*\)$|\/\s*0\s*\)$/.test(colour)) { return colour; }
+      }
+      return "rgb(255, 255, 255)";
+    }
+    window.addEventListener("message", function (event) {
+      var frame = document.getElementById("bp-ballpark-fb90383798e690f6");
+      if (!frame || event.origin !== origin || event.source !== frame.contentWindow || !event.data) { return; }
+      if (event.data.ballparkShowTop) {
+        if (frame.getBoundingClientRect().top < 0) { frame.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        return;
+      }
+      var height = event.data.ballparkHeight;
+      if (!height) { return; }
+      frame.height = height;
+      var colour = ground(frame.parentElement);
+      if (colour) { frame.contentWindow.postMessage({ bpHostBackground: colour }, origin); }
+    });
+  })();
+</script>
+<!-- /WIDGET -->
 </section>
 <footer>Acme Lofts Ltd — a demo website made for a BuildPartner walkthrough video. Not a real company.</footer>
 </body>
