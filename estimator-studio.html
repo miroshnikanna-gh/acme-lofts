@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimator Studio — create your own cost widget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --teal: #0f4f5c; --teal-2: #13707f; --mint: #3fd0c9; --ink: #10262b; --paper: #f3f7f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Work Sans', Arial, sans-serif; color: var(--ink); background: var(--paper); }
+  header { display: flex; align-items: center; gap: 16px; padding: 20px 64px; background: var(--teal); color: #fff; }
+  .brand { font-weight: 700; font-size: 22px; }
+  .bar { width: 1px; height: 26px; background: rgba(255,255,255,.4); }
+  .product { color: var(--mint); font-weight: 600; font-size: 20px; }
+  .hero { background: linear-gradient(135deg, var(--teal), var(--teal-2)); color: #fff; padding: 72px 64px 88px; }
+  .hero-in { max-width: 760px; }
+  h1 { font-size: 54px; line-height: 1.08; margin: 0 0 18px; }
+  .lead { font-size: 19px; line-height: 1.55; opacity: .9; margin: 0 0 32px; max-width: 620px; }
+  form { display: flex; gap: 8px; background: #fff; padding: 8px; border-radius: 14px; max-width: 620px; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  input { flex: 1; min-width: 0; border: 0; font: inherit; font-size: 17px; padding: 12px 14px; outline: none; color: var(--ink); }
+  button { flex: none; width: 56px; border: 0; border-radius: 10px; background: var(--teal-2); color: #fff; font-size: 24px; cursor: pointer; }
+  button:hover { background: var(--teal); }
+  .hint { margin: 14px 0 0; font-size: 14px; opacity: .75; }
+  .steps { max-width: 1040px; margin: -40px auto 0; padding: 0 24px 72px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step { background: #fff; border-radius: 16px; padding: 26px; box-shadow: 0 8px 24px rgba(15,79,92,.10); }
+  .step b { display: block; font-size: 18px; margin-bottom: 6px; color: var(--teal); }
+  .step p { margin: 0; line-height: 1.5; color: #3d5459; }
+  footer { padding: 24px 64px; font-size: 13px; color: #6b8288; }
+  footer a { color: inherit; }
+  @media (max-width: 760px) {
+    header, .hero { padding-left: 16px; padding-right: 16px; }
+    h1 { font-size: 36px; }
+    .steps { grid-template-columns: 1fr; }
+    footer { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">BuildPartner</span><span class="bar"></span><span class="product">Estimator Studio</span>
+</header>
+<section class="hero">
+  <div class="hero-in">
+    <h1>Create your own cost widget</h1>
+    <p class="lead">Type your website address. In about 20 seconds you will see a widget in your colours and fonts, giving your visitors a real price for their building job, working on your own page.</p>
+    <form id="studio">
+      <input id="site" type="text" inputmode="url" autocomplete="url" placeholder="https://yourbuildingcompany.co.uk" aria-label="Your website" required>
+      <button type="submit" aria-label="Make my widget">&rarr;</button>
+    </form>
+    <p class="hint">Free to try. No account needed until you want to keep it.</p>
+  </div>
+</section>
+<section class="steps">
+  <div class="step"><b>Match your brand</b><p>Your colours, fonts and logo are taken from your website.</p></div>
+  <div class="step"><b>Customise with AI</b><p>Say what you would like, and the assistant changes the look.</p></div>
+  <div class="step"><b>Publish &amp; grow</b><p>Claim it, put it on your website in minutes, and get priced enquiries.</p></div>
+</section>
+<footer>A test page for the Estimator Studio box planned for buildpartner.com. It opens the Studio on BuildPartner's test environment. <a href="index.html">Back to Acme Lofts</a></footer>
+<script>
+  /** The Studio this page sends visitors to; the address goes after the # because the app is hash-routed. */
+  var STUDIO = 'https://dev.buildpartner.com/#/studio';
+  document.getElementById('studio').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var site = document.getElementById('site').value.trim();
+    if (!site) { return; }
+    window.location.href = STUDIO + '?url=' + encodeURIComponent(site) + '&utm_source=website&utm_campaign=studio';
+  });
+</script>
+</body>
+</html>
